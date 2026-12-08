@@ -1463,6 +1463,52 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // Keep keyboard focus inside the cart while it is open.
+        if (
+            event.key === "Tab" &&
+            cartPanel?.classList.contains("open")
+        ) {
+            const cartFocusable = Array.from(
+                cartPanel.querySelectorAll(
+                    'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                )
+            ).filter(element => {
+                return element.offsetWidth > 0 || element.offsetHeight > 0;
+            });
+
+            if (cartFocusable.length === 0) {
+                event.preventDefault();
+                closeCartButton?.focus();
+                return;
+            }
+
+            const firstCartElement = cartFocusable[0];
+            const lastCartElement = cartFocusable[cartFocusable.length - 1];
+
+            if (
+                event.shiftKey &&
+                (
+                    document.activeElement === firstCartElement ||
+                    !cartPanel.contains(document.activeElement)
+                )
+            ) {
+                event.preventDefault();
+                lastCartElement.focus();
+
+            } else if (
+                !event.shiftKey &&
+                (
+                    document.activeElement === lastCartElement ||
+                    !cartPanel.contains(document.activeElement)
+                )
+            ) {
+                event.preventDefault();
+                firstCartElement.focus();
+            }
+
+            return;
+        }
+
         // Keep keyboard focus inside the modal while open.
         if (
             event.key !== "Tab" ||
