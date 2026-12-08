@@ -830,6 +830,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cartOverlay.classList.add("open");
 
         cartPanel.setAttribute("aria-hidden", "false");
+        cartPanel.inert = false;
 
         updateBodyScrollLock();
         closeMenu();
@@ -846,6 +847,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cartOverlay.classList.remove("open");
 
         cartPanel.setAttribute("aria-hidden", "true");
+        cartPanel.inert = true;
 
         updateBodyScrollLock();
 
@@ -1321,6 +1323,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
+        modal.inert = false;
 
         updateBodyScrollLock();
 
@@ -1337,6 +1340,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
+        modal.inert = true;
 
         updateBodyScrollLock();
 
